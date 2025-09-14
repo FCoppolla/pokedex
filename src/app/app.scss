@@ -1,0 +1,20 @@
+.app-container {
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+
+  .search-container {
+    flex: 1;
+    max-width: 400px;
+    margin-left: 24px;
+  }
+}
+
+.main-content {
+  padding: 16px;
+}

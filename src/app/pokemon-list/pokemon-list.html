@@ -1,0 +1,32 @@
+<div class="pokemon-list-container">
+  <!-- Filtro -->
+  <div class="filter-container">
+    <input
+      type="text"
+      placeholder="Filtrar Pokémon..."
+      [(ngModel)]="searchTerm"
+      (input)="filterPokemons()"
+      class="filter-input">
+  </div>
+
+  <!-- Lista -->
+  <div *ngIf="loading" class="loading">Carregando Pokémon...</div>
+
+  <div *ngIf="!loading" class="pokemon-grid">
+    <div
+      *ngFor="let pokemon of filteredPokemons"
+      class="pokemon-card"
+      [title]="pokemon.name">
+      <img
+        [src]="getPokemonImage(getPokemonId(pokemon))"
+        [alt]="pokemon.name"
+        class="pokemon-image">
+      <h3 class="pokemon-name">{{ pokemon.name }}</h3>
+      <span class="pokemon-id">#{{ getPokemonId(pokemon) }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && filteredPokemons.length === 0" class="no-results">
+    Nenhum Pokémon encontrado para "{{ searchTerm }}"
+  </div>
+</div>
